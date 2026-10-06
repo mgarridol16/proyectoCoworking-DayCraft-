@@ -83,7 +83,9 @@ El usuario necesita registrar sus gastos para llevar un control de su dinero.
 - ¿Cómo se calcula exactamente una semana?
 - ¿Cómo se calcula exactamente un mes?
 - ¿Qué moneda se utilizará?
-
+- ¿La fecha forma parte de los datos del gasto?
+- ¿La fecha se introduce manualmente o se asigna automáticamente?
+  
 ### Requisitos
 
 - RF-N3.1: El sistema permitirá añadir gastos indicando importe y concepto.
@@ -103,11 +105,8 @@ El usuario necesita consultar rápidamente la información importante de su día
 
 ### Funcionalidades
 
-- Mostrar tareas, eventos y gastos en un resumen.
+- Mostrar un resumen diario con las tareas, eventos y gastos correspondientes al día actual.
 - Actualizar el resumen cuando se añada o elimine información.
-- Mostrar las tareas del día actual.
-- Mostrar los eventos del día actual.
-- Mostrar el total gastado durante el día.
 
 ### Preguntas abiertas
 
