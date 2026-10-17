@@ -1,5 +1,5 @@
-import { Tarea } from '../models/Tarea';
-import { tareas } from '../data/tareas';
+import { Tarea } from "../models/Tarea";
+import { tareas } from "../data/tareas";
 
 export const esTareaValida = (dato) => {
   return (
@@ -62,7 +62,6 @@ export const subirTareasLocalStorage = (tareas) => {
 
   localStorage.setItem("tareas", texto);
 };
-
 
 export const addTareas = (nombreTarea, prioridad, fecha_vencimiento) => {
   for (let t of tareas) {
@@ -131,4 +130,3 @@ export const obtenerTareasPorHacer = () => {
   }
   return tareasPorHacer;
 };
-
