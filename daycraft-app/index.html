@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>daycraft-app</title>
+  </head>
+  <body>
+
+<button id="btnNuevaTarea">Nueva tarea</button>
+
+<dialog id="modalTarea">
+  <h2>Nueva tarea</h2>
+
+      <form id="formTarea">
+        <label for="nombreTarea">Nombre Tarea:</label>
+        <input type="text" id="nombreTarea" name="nombreTarea" placeholder="Escribe el nombre de la tarea" required>
+
+        <label>Prioridad:</label>
+        <div class="prioridad-opciones">
+            <label><input type="radio" name="prioridad" value="TODO" checked> TODO</label>
+            <label><input type="radio" name="prioridad" value="IN PROGRESS"> IN PROGRESS</label>
+            <label><input type="radio" name="prioridad" value="DONE"> DONE</label>
+        </div>
+
+
+      <label for="fechaVencimiento">Fecha de vencimiento:</label>
+      <input type="date" id="fechaVencimiento" name="fechaVencimiento" required>
+
+        <button type="submit">Guardar</button>
+        <button type="button" id="btnCancelar">Cancelar</button>
+    </form>
+</dialog>
+
+
+
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
