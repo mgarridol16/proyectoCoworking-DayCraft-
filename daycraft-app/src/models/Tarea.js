@@ -1,102 +1,32 @@
 export class Tarea {
-    #idTarea = "";
-    #nombre = "";
-    #prioridad = "";
-    #estado = "";
-    #fecha_creaccion = "";
-    #fecha_vencimiento = "";
-    #diasRestantes = 0;
-    #hecha = false;
+  static contadorGlobal = 0;
 
-    static contadorGlobal = 0;
+  idTarea = 0;
+  nombre = "";
+  prioridad = "baja";
+  fechaCreacion = new Date();
+  fechaVencimiento = null;
+  diasRestantes = 0;
+  hecha = false;
 
-    constructor(nombre, estado, fecha_vencimiento){
-        Tarea.contadorGlobal++;
-        this.setId = Tarea.contadorGlobal;
-        this.setNombre = nombre;
-        this.setPrioridad = "baja";
-        this.setEstado = estado;
-        this.setFecha_creaccion = new Date();
-        this.setFecha_vencimiento = fecha_vencimiento;
-        this.setHecha = false;
-        this.setDiasRestantes = this.getFecha_vencimiento;
+  constructor(nombre, prioridad, fechaVencimiento, idTarea = null, hecha = false, fechaCreacion = null) {
+    this.idTarea = idTarea ?? ++Tarea.contadorGlobal;
+    Tarea.contadorGlobal = Math.max(Tarea.contadorGlobal, this.idTarea);
+    this.nombre = nombre;
+    this.prioridad = ["baja", "media", "alta"].includes(String(prioridad).toLowerCase()) ? String(prioridad).toLowerCase() : "baja";
+    this.fechaVencimiento = fechaVencimiento ? new Date(fechaVencimiento) : null;
+    if(fechaCreacion){
+      this.fechaCreacion = new Date(fechaCreacion);
     }
+    
+    this.diasRestantes = this.calcularDiasRestantes();
+    this.hecha = hecha;
+  }
 
-    get getId() {
-        return this.#idTarea;
+  calcularDiasRestantes() {
+    if (this.fechaVencimiento === null || isNaN(this.fechaVencimiento)){
+        return 0;
     }
-
-    set setId(id){
-        this.#idTarea = id;
-    }
-
-    get getNombre(){
-        return this.#nombre;
-    }
-
-    set setNombre(nombre){
-        this.#nombre = nombre;
-    }
-
-    get getPrioridad(){
-        return this.#prioridad;
-    }
-    set setPrioridad(prioridad){
-        let prioridades = ["baja", "media", "alta"];
-        if(prioridades.includes(prioridad.toLowerCase())){
-            this.#prioridad = prioridad;
-        }else{
-            this.#prioridad = "baja";
-        }
-    }
-
-    get getEstado(){
-        return this.#estado;
-    }
-
-    set setEstado(estado) {
-        let estados = ["TODO", "IN PROGRESS", "DONE"];
-        if(estados.includes(estado.ToUpperCase())){
-            this.#estado = estado.ToUpperCase();
-        }else{
-            this.#estado = "TODO";
-        }
-    }
-
-    get getFecha_creaccion(){
-        return this.#fecha_creaccion;
-    }
-
-    set setFecha_creaccion(fecha){
-        this.#fecha_creaccion = fecha;
-    }
-
-    get isHecha(){
-        return this.#hecha;
-    }
-    set isHecha(hecha){
-        this.#hecha = hecha;
-    }
-
-    get getFecha_vencimiento(){
-        return this.#fecha_vencimiento;
-    }
-    set setFecha_vencimiento(fecha){
-        this.#fecha_vencimiento = fecha;
-    }
-
-    get getDiasRestantes() {
-        return this.#diasRestantes;
-    }
-
-    set setDiasRestantes(fecha_vencimiento){
-        const fechaActual = new Date();
-        const fechaLimite = fecha_vencimiento;
-        const diferenciaMs = fechaLimite - fechaActual;
-
-        const msPorDia = 1000 * 60 * 60 * 24;
-        const diasRestantes = Math.floor(diferenciaMs / msPorDia);
-        this.#diasRestantes = diasRestantes;
-    }
-
+    return Math.floor((this.fechaVencimiento - new Date()) / 86400000);
+  }
 }
