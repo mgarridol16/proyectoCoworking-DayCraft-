@@ -18,9 +18,12 @@ export class Tarea {
     if(fechaCreacion){
       this.fechaCreacion = new Date(fechaCreacion);
     }
-    
+
     this.diasRestantes = this.calcularDiasRestantes();
     this.hecha = hecha;
+
+
+
   }
 
   calcularDiasRestantes() {

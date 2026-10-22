@@ -15,11 +15,25 @@ contenedorTareas.innerHTML = "";
     const title_wrapper = document.createElement("div");
     title_wrapper.classList.add("title-wrapper");
 
-    const h2 = document.createElement("h2");
-    h2.innerText=t.nombre;
+    const h4 = document.createElement("h4");
+    h4.innerText=t.nombre;
 
     const span = document.createElement("span");
     span.innerText = t.prioridad.toUpperCase();
+
+    const spanHecha = document.createElement("span");
+    if(t.hecha){
+        spanHecha.innerHTML = "Hecha"
+    }else{
+        spanHecha.innerHTML = "Pendiente"
+    }
+
+    if(t.hecha){
+      spanHecha.classList.add("alert-pill", "alert-l");
+    }else{
+      spanHecha.classList.add("alert-pill", "alert-h");
+    }
+
 
     if (t.prioridad.toLowerCase() === "baja") {
       span.classList.add("alert-pill", "alert-l");
@@ -29,8 +43,9 @@ contenedorTareas.innerHTML = "";
       span.classList.add("alert-pill", "alert-h");
     }
 
-    title_wrapper.appendChild(h2);
-    title_wrapper.appendChild(span);
+    title_wrapper.appendChild(h4);
+    title_wrapper.append(spanHecha, span);
+
     card_wrapper.appendChild(title_wrapper);
 
 
@@ -44,20 +59,14 @@ contenedorTareas.innerHTML = "";
     const prioridad = document.createElement("p");
     prioridad.innerText = "Prioridad: " + t.prioridad;
 
-    const fechaCreacion = document.createElement("p");
-    fechaCreacion.innerText = "Fecha creación: " + t.fechaCreacion;
-
     const fechaVencimiento = document.createElement("p");
-    fechaVencimiento.innerText = "Fecha vencimiento : " + t.fechaVencimiento;
+    let fechaParseada = t.fechaVencimiento.toLocaleDateString('es-ES')
+    fechaVencimiento.innerText = "Fecha vencimiento : " + fechaParseada;
 
     const diasRes = document.createElement("p");
     diasRes.innerText="Dias restantes: " + t.diasRestantes;
 
-    const hecha = document.createElement("p");
-    hecha.innerText = "Hecha: " + t.hecha;
-
-
-    card_wrapper.append(idTarea, nombre, prioridad, fechaCreacion, fechaVencimiento, diasRes, hecha);
+    card_wrapper.append(idTarea, nombre, prioridad, fechaVencimiento, diasRes);
 
     const btnsTarjetas = document.createElement("div");
     btnsTarjetas.classList.add("btnsTarjetas");
