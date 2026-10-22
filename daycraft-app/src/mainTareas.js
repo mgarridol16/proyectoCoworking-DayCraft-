@@ -1,6 +1,7 @@
 import * as gestorTareas from "./services/gestorTareas.js";
 import * as mostrarUI from "./ui/mostrarUI.js";
 
+
 const modal = document.querySelector("#modalTarea");
 const btnNuevaTarea = document.querySelector("#btnAddTarea");
 const btnCancelar = document.querySelector("#btnCancelar");
@@ -61,3 +62,4 @@ btnDelTareas.addEventListener("click", () =>{
   gestorTareas.borrarTodasTareas();
   pintarTareas();
 });
+

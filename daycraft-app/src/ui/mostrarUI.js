@@ -117,3 +117,84 @@ export const actualizarPorcentaje = (tareas) => {
   bar.appendChild(barFill);
   contenedorBarra.append(titulo, bar);
 }
+
+
+
+const contenedorGastos = document.querySelector("#contenedorGastos");
+
+export const pintarGastos = (gastos) => {
+  contenedorGastos.innerHTML = "";
+
+  if (!gastos || gastos.length === 0) {
+    return;
+  }
+
+  const contenedorBtnsMostrar = document.createElement("div");
+  contenedorBtnsMostrar.classList.add("contenedorBtnsMostrar");
+  const button1 = document.createElement("button");
+  button1.innerText = "Gastos de esta semana";
+  button1.classList.add("btn-filtro-semana");
+  const button2 = document.createElement("button");
+  button2.innerText = "Gastos de este mes";
+  button2.classList.add("btn-filtro-mes");
+  const button3 = document.createElement("button");
+  button3.innerText = "Todos los gastos";
+  button3.classList.add("btn-filtro-todos");
+
+  contenedorBtnsMostrar.append(button1, button2, button3);
+  contenedorGastos.append(contenedorBtnsMostrar);
+
+  const tablaGastos = document.createElement("table");
+  tablaGastos.classList.add("tablaGastos");
+  tablaGastos.id = "tablaGastos";
+
+  const thead = document.createElement("thead");
+  const tr = document.createElement("tr");
+
+  const nombre = document.createElement("th");
+  nombre.innerText = "Nombre";
+  const fechaGasto = document.createElement("th");
+  fechaGasto.innerText = "Fecha Gasto";
+  const concepto = document.createElement("th");
+  concepto.innerText = "Concepto";
+  const cantidad = document.createElement("th");
+  cantidad.innerText = "Cantidad";
+  const editar = document.createElement("th");
+  editar.innerText = "Editar";
+  const eliminar = document.createElement("th");
+  eliminar.innerText = "Eliminar";
+
+  tr.append(nombre, fechaGasto, concepto, cantidad, editar, eliminar);
+  thead.appendChild(tr);
+
+  const tbody = document.createElement("tbody");
+
+  for (const g of gastos) {
+    const tr = document.createElement("tr");
+
+    const nombre = document.createElement("td");
+    nombre.innerText = g.nombre;
+
+    const fechaGasto = document.createElement("td");
+    fechaGasto.innerText = g.fechaGasto.toLocaleDateString('es-ES');
+
+    const concepto = document.createElement("td");
+    concepto.innerText = g.concepto;
+
+    const cantidad = document.createElement("td");
+    cantidad.innerText = `${g.cantidad} €`;
+
+    const editar = document.createElement("td");
+    editar.innerHTML = `<button class="btnEditGasto" data-id="${g.id}">Editar</button>`;
+
+    const eliminar = document.createElement("td");
+    eliminar.innerHTML = `<button class="btnDelGasto" data-id="${g.id}">Eliminar</button>`;
+
+    tr.append(nombre, fechaGasto, concepto, cantidad, editar, eliminar);
+    tbody.appendChild(tr);
+  }
+
+  tablaGastos.append(thead, tbody);
+  contenedorGastos.appendChild(tablaGastos);
+};
+
