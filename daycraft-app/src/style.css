@@ -443,6 +443,9 @@ border-radius: 10px;
 .btn-eliminar{
   background-color: #991B1B;
 }
+.btn-editar{
+    background-color: #1E40AF;
+}
 .btn-completar{
     background-color: #1E40AF;
 }

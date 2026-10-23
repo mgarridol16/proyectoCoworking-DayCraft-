@@ -80,6 +80,35 @@ export const delEvento = (idEvento) => {
   return true;
 };
 
+export const updateEvento = (idEvento, nombre, fechaEvento, descripcion) => {
+  const idParseado = parseInt(idEvento);
+  const evento = eventos.find((e) => e.id === idParseado);
+  if (evento === undefined) {
+    return false;
+  }
+
+  const nombreLimpio = nombre.trim();
+  if (nombreLimpio === "" || !descripcion || descripcion.trim() === "") {
+    return false;
+  }
+
+  const nombreComprobado = nombreLimpio.toLowerCase();
+  if (
+    eventos.some(
+      (e) => e.id !== idParseado && e.nombre.toLowerCase() === nombreComprobado,
+    )
+  ) {
+    return false;
+  }
+
+  evento.nombre = nombreLimpio;
+  evento.fechaEvento = fechaEvento ? new Date(fechaEvento) : null;
+  evento.descripcion = descripcion.trim();
+  evento.diasRestantes = evento.calcularDiasRestantes();
+  subirEventoLocalStorage();
+  return true;
+};
+
 export const obtenerTodosEventos = () => {
   return eventos;
 };

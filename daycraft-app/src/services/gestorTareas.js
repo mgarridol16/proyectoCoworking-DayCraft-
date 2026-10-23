@@ -78,6 +78,37 @@ export const delTarea = (idTarea) => {
   return true;
 };
 
+export const updateTarea = (idTarea, nombreTarea, fechaVencimiento, prioridad) => {
+  const idParseado = parseInt(idTarea);
+  const tarea = tareas.find((t) => t.idTarea === idParseado);
+  if (tarea === undefined) {
+    return false;
+  }
+
+  const nombre = nombreTarea.trim();
+  if (nombre === "") {
+    return false;
+  }
+
+  const nombreLimpio = nombre.toLowerCase();
+  if (
+    tareas.some(
+      (t) => t.idTarea !== idParseado && t.nombre.toLowerCase() === nombreLimpio,
+    )
+  ) {
+    return false;
+  }
+
+  tarea.nombre = nombre;
+  tarea.prioridad = ["baja", "media", "alta"].includes(String(prioridad).toLowerCase())
+    ? String(prioridad).toLowerCase()
+    : "baja";
+  tarea.fechaVencimiento = fechaVencimiento ? new Date(fechaVencimiento) : null;
+  tarea.diasRestantes = tarea.calcularDiasRestantes();
+  subirTareasLocalStorage();
+  return true;
+};
+
 export const obtenerTodasTareas = () => {
   return tareas;
 };
