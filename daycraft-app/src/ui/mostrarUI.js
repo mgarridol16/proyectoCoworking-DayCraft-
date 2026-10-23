@@ -273,3 +273,90 @@ export const pintarEventos = (eventos) => {
     contenedorEventos.appendChild(car);
   }
 };
+
+
+
+
+
+const contenedorResumen = document.querySelector("#contenedorResumen");
+
+export const pintarResumenGeneral = (tareas, gastos, eventos) => {
+
+  contenedorResumen.innerHTML = "";
+
+
+  const cardTareas = document.createElement("div");
+  cardTareas.classList.add("card", "card-resumen");
+
+  let completadas = 0;
+  for (const t of tareas) {
+    if (t.hecha) completadas++;
+  }
+  const porcentajeTareas = tareas.length === 0 ? 0 : Math.round((completadas * 100) / tareas.length);
+
+  cardTareas.innerHTML = `
+    <div class="card-wrapper">
+      <div class="title-wrapper">
+        <h4><i class="fa-solid fa-tags"></i> Tareas</h4>
+      </div>
+      <div class="resumen-dato-principal">${porcentajeTareas}%</div>
+      <div class="mini-bar">
+        <div class="mini-bar-fill" style="width: ${porcentajeTareas}%"></div>
+      </div>
+      <p class="resumen-subtexto">Pendientes: <span>${tareas.length - completadas}</span> de ${tareas.length}</p>
+    </div>
+  `;
+
+
+  const cardGastos = document.createElement("div");
+  cardGastos.classList.add("card", "card-resumen");
+
+  let totalEuros = 0;
+  for (const g of gastos) {
+    totalEuros += Number(g.cantidad);
+  }
+
+  cardGastos.innerHTML = `
+    <div class="card-wrapper">
+      <div class="title-wrapper">
+        <h4><i class="fa-solid fa-euro"></i> Gastos</h4>
+      </div>
+      <div class="resumen-dato-principal">${totalEuros} €</div>
+      <p class="resumen-subtexto">Total de registros: <span>${gastos.length}</span></p>
+    </div>
+  `;
+
+  
+  const cardEventos = document.createElement("div");
+  cardEventos.classList.add("card", "card-resumen");
+
+  let proximosEventosHTML = "";
+  let contador = 0;
+  for (const e of eventos) {
+    if (e.diasRestantes >= 0 && contador < 3) {
+      proximosEventosHTML += `
+        <div class="item-evento-resumen">
+          <span class="nombre-evento">${e.nombre}</span>
+          <span class="alert-pill alert-h">${e.diasRestantes} días</span>
+        </div>`;
+      contador++;
+    }
+  }
+
+  if (contador === 0) {
+    proximosEventosHTML = "<p class='resumen-subtexto'>Sin eventos próximos</p>";
+  }
+
+  cardEventos.innerHTML = `
+    <div class="card-wrapper">
+      <div class="title-wrapper">
+        <h4><i class="fa-solid fa-calendar"></i> Próximos Eventos</h4>
+      </div>
+      <div class="lista-eventos-resumen">
+        ${proximosEventosHTML}
+      </div>
+    </div>
+  `;
+
+  contenedorResumen.append(cardTareas, cardGastos, cardEventos);
+};
