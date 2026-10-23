@@ -15,6 +15,5 @@ export class Gasto {
     this.concepto = concepto;
     this.cantidad = Number(cantidad);
 
-
   }
 }

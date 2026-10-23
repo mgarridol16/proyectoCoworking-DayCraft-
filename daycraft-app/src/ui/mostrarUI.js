@@ -1,10 +1,12 @@
+import { gastos } from "../data/gastos";
+
 const app = document.querySelector("#app");
 const contenedorTareas = document.querySelector("#contenedorTareas");
 
 export const pintarTodasTareas = (tareas) => {
-contenedorTareas.innerHTML = "";
+  contenedorTareas.innerHTML = "";
 
-  for(const t of tareas){
+  for (const t of tareas) {
     const car = document.createElement("div");
 
     car.classList.add("card");
@@ -16,24 +18,23 @@ contenedorTareas.innerHTML = "";
     title_wrapper.classList.add("title-wrapper");
 
     const h4 = document.createElement("h4");
-    h4.innerText=t.nombre;
+    h4.innerText = t.nombre;
 
     const span = document.createElement("span");
     span.innerText = t.prioridad.toUpperCase();
 
     const spanHecha = document.createElement("span");
-    if(t.hecha){
-        spanHecha.innerHTML = "Hecha"
-    }else{
-        spanHecha.innerHTML = "Pendiente"
+    if (t.hecha) {
+      spanHecha.innerHTML = "Hecha";
+    } else {
+      spanHecha.innerHTML = "Pendiente";
     }
 
-    if(t.hecha){
+    if (t.hecha) {
       spanHecha.classList.add("alert-pill", "alert-l");
-    }else{
+    } else {
       spanHecha.classList.add("alert-pill", "alert-h");
     }
-
 
     if (t.prioridad.toLowerCase() === "baja") {
       span.classList.add("alert-pill", "alert-l");
@@ -48,8 +49,6 @@ contenedorTareas.innerHTML = "";
 
     card_wrapper.appendChild(title_wrapper);
 
-
-
     const idTarea = document.createElement("p");
     idTarea.innerText = "ID tarea: " + t.idTarea;
 
@@ -60,11 +59,11 @@ contenedorTareas.innerHTML = "";
     prioridad.innerText = "Prioridad: " + t.prioridad;
 
     const fechaVencimiento = document.createElement("p");
-    let fechaParseada = t.fechaVencimiento.toLocaleDateString('es-ES')
+    let fechaParseada = t.fechaVencimiento.toLocaleDateString("es-ES");
     fechaVencimiento.innerText = "Fecha vencimiento : " + fechaParseada;
 
     const diasRes = document.createElement("p");
-    diasRes.innerText="Dias restantes: " + t.diasRestantes;
+    diasRes.innerText = "Dias restantes: " + t.diasRestantes;
 
     card_wrapper.append(idTarea, nombre, prioridad, fechaVencimiento, diasRes);
 
@@ -74,7 +73,7 @@ contenedorTareas.innerHTML = "";
     const buttonEliminar = document.createElement("button");
     buttonEliminar.innerText = "Eliminar Tarea";
     buttonEliminar.classList.add("btn-eliminar");
-    buttonEliminar.name=t.idTarea;
+    buttonEliminar.name = t.idTarea;
 
     const buttonCompletar = document.createElement("button");
     buttonCompletar.innerText = "Completar";
@@ -86,23 +85,22 @@ contenedorTareas.innerHTML = "";
 
     car.appendChild(card_wrapper);
     contenedorTareas.appendChild(car);
-
   }
-
-}
+};
 
 const contenedorBarra = document.querySelector("#progress-bar");
 export const actualizarPorcentaje = (tareas) => {
   contenedorBarra.innerHTML = "";
 
   const totalTareas = tareas.length;
-  let totalHechas = 0
+  let totalHechas = 0;
 
   tareas.forEach((t) => {
-    if(t.hecha) totalHechas++;
+    if (t.hecha) totalHechas++;
   });
 
-  const porcentajeTareas = totalTareas === 0 ? 0 : (totalHechas * 100) / totalTareas;
+  const porcentajeTareas =
+    totalTareas === 0 ? 0 : (totalHechas * 100) / totalTareas;
 
   const titulo = document.createElement("h2");
   titulo.innerText = `${Math.round(porcentajeTareas)}% de tareas completadas`;
@@ -112,11 +110,12 @@ export const actualizarPorcentaje = (tareas) => {
 
   const barFill = document.createElement("div");
   barFill.classList.add("bar-fill");
-  barFill.style.width = `${ Math.round(porcentajeTareas)}%`;
+  barFill.style.width = `${Math.round(porcentajeTareas)}%`;
 
   bar.appendChild(barFill);
   contenedorBarra.append(titulo, bar);
-}
+};
+
 
 
 
@@ -176,7 +175,7 @@ export const pintarGastos = (gastos) => {
     nombre.innerText = g.nombre;
 
     const fechaGasto = document.createElement("td");
-    fechaGasto.innerText = g.fechaGasto.toLocaleDateString('es-ES');
+    fechaGasto.innerText = g.fechaGasto.toLocaleDateString("es-ES");
 
     const concepto = document.createElement("td");
     concepto.innerText = g.concepto;
@@ -198,3 +197,79 @@ export const pintarGastos = (gastos) => {
   contenedorGastos.appendChild(tablaGastos);
 };
 
+
+
+
+const contenedorEventos = document.querySelector("#contenedorEventos");
+export const pintarEventos = (eventos) => {
+  contenedorEventos.innerHTML = "";
+
+  if (!eventos || eventos.length === 0) {
+    return;
+  }
+
+  const contenedorBtnsMostrar = document.createElement("div");
+  contenedorBtnsMostrar.classList.add("contenedorBtnsMostrar");
+  const button1 = document.createElement("button");
+  button1.innerText = "Eventos de esta semana";
+  button1.classList.add("btn-filtro-semana");
+  const button2 = document.createElement("button");
+  button2.innerText = "Eventos de este mes";
+  button2.classList.add("btn-filtro-mes");
+  const button3 = document.createElement("button");
+  button3.innerText = "Todos los eventos";
+  button3.classList.add("btn-filtro-todos");
+
+  contenedorBtnsMostrar.append(button1, button2, button3);
+  contenedorEventos.append(contenedorBtnsMostrar);
+
+  for (const e of eventos) {
+    const car = document.createElement("div");
+
+    car.classList.add("card");
+
+    const card_wrapper = document.createElement("div");
+    card_wrapper.classList.add("card-wrapper");
+
+    const title_wrapper = document.createElement("div");
+    title_wrapper.classList.add("title-wrapper");
+
+    const h4 = document.createElement("h4");
+    h4.innerText = e.nombre;
+
+    const span = document.createElement("span");
+    let dias = e.diasRestantes;
+    span.innerText = ` ${dias} dias`;
+    span.classList.add("alert-pill", "alert-h");
+
+    title_wrapper.appendChild(h4);
+    title_wrapper.appendChild(span);
+
+    card_wrapper.appendChild(title_wrapper);
+
+    const nombre = document.createElement("p");
+    nombre.innerText = "Nombre: " + e.nombre;
+
+    const fechaEvento = document.createElement("p");
+    fechaEvento.innerText =
+      "Fecha evento: " + e.fechaEvento.toLocaleDateString("es-ES");
+
+    const descripcion = document.createElement("p");
+    descripcion.innerText = "Descripción : " + e.descripcion;
+
+    const diasRes = document.createElement("p");
+    diasRes.innerText = "Dias restantes: " + e.diasRestantes;
+
+    card_wrapper.append(nombre, fechaEvento, descripcion, diasRes);
+
+    const btnsTarjetas = document.createElement("div");
+    btnsTarjetas.classList.add("btnsTarjetasEventos");
+    btnsTarjetas.innerHTML = `<button class="btnDelEvento" data-id="${e.id}">Eliminar evento</button> <button class="btnEditEvento" data-id="${e.id}">Editar</button>`;
+
+
+    card_wrapper.appendChild(btnsTarjetas);
+
+    car.appendChild(card_wrapper);
+    contenedorEventos.appendChild(car);
+  }
+};

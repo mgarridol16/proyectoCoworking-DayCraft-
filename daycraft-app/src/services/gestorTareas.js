@@ -92,13 +92,12 @@ export const borrarTodasTareas = () => {
 };
 
 export const completarTarea = (idTareaComple) => {
-    let idParseado = parseInt(idTareaComple);
-    let tareaEncontrada = tareas.find((t) => t.idTarea === idParseado);
-    if(tareaEncontrada){
-      tareaEncontrada.hecha = true;
-      subirTareasLocalStorage();
-      return true;
-    }
-    return false;
-
-}
+  let idParseado = parseInt(idTareaComple);
+  let tareaEncontrada = tareas.find((t) => t.idTarea === idParseado);
+  if (tareaEncontrada) {
+    tareaEncontrada.hecha = true;
+    subirTareasLocalStorage();
+    return true;
+  }
+  return false;
+};

@@ -589,3 +589,89 @@ margin-top: 20px;
   box-sizing: border-box;
   box-shadow: 5px 5px 15px rgb(6, 6, 6);
 }
+
+.btnAddEvento{
+  border-radius: 10px;
+  width: 20%;
+  height: 30px;
+  color: #000000;
+  background-color: #E6AF00;
+  border: 2px solid #b38800;
+  font-weight: bold;
+
+}
+
+.contenedorEventos{
+  background-color: rgba(128, 128, 128, 0.556);
+  width: 1500px;
+  max-width: 1500px;
+  color: white;
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+  height: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 5px 5px 15px rgb(6, 6, 6);
+  overflow: hidden;
+  overflow-y: scroll;
+  height: 600px;
+  flex-wrap: wrap;
+}
+
+.btnDelTodosEventos{
+    border-radius: 10px;
+  width: 20%;
+  height: 30px;
+  color: white;
+  background-color: #991B1B;
+  box-sizing: border-box;
+  box-shadow: 5px 5px 15px rgb(6, 6, 6);
+  font-family: "Libre Baskerville";
+}
+
+.btnDelTodosEventos:hover{
+  color: white;
+  background-color: #B91C1C;
+  transition: background-color 1s;
+}
+
+
+.btnDelEvento{
+  background-color: #991b1b;
+  color: #ffffff;
+  border: 2px solid #7f1d1d;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: bold;
+}
+
+.btnDelEvento:hover{
+ color: white;
+  background-color: #B91C1C;
+  transition: background-color 1s;
+}
+
+.btnEditEvento {
+  background-color: #1e40af;
+  color: #ffffff;
+  border: 2px solid #1e3a8a;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: bold;
+
+}
+
+.btnEditEvento:hover {
+  background-color: #1d4ed8;
+}
+
+.btnsTarjetasEventos{
+  width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 5px;
+}

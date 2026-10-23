@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css">
+    <link href="./src/assets/fontawesome-free-7.3.1-web/css/fontawesome.css" rel="stylesheet" />
+    <link href="./src/assets/fontawesome-free-7.3.1-web/css/solid.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>daycraft-app</title>
+  </head>
+  <body>
+    <header>
+          <div class="conLogo">
+            <div class="imgLogo">
+              <img src="./src/img/logo-daycraft.png" alt="logo de la app daycraft-app">
+            </div>
+            <div class="textTituloApp">
+              <span class="tituloName">Day Craft</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="./inicio.html">
+                        <i class="fa-solid fa-home"></i>
+                        <span>
+                            Home
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-book"></i>
+                        <span>
+                            Resumen
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./tareas.html">
+                        <i class="fa-solid fa-tags"></i>
+                        <span>
+                            Tareas
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./gastos.html">
+                        <i class="fa-solid fa-euro"></i>
+                        <span>
+                            Gastos personales
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./eventos.html">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span>
+                            Planes y eventos
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-info"></i>
+                        <span>
+                            Información personal
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+      </header>
+<main>
+  <section>
+    <article class="contenedorTitulo">
+      <h1>Eventos personales</h1>
+      <button class="btnAddEvento" id="btnAddEvento">Añadir Evento</button>
+    </article>
+
+    <article class="contenedorEventos" id="contenedorEventos">
+
+    </article>
+
+    <article>
+      <button class="btnDelTodosEventos" id="btnDelTodosEventos">Eliminar Todos</button>
+    </article>
+  </section>
+</main>
+
+
+ <dialog id="modalEvento">
+    <h2>Nuevo Evento</h2>
+
+        <form id="formEvento">
+            <label for="nombreEvento">Nombre Evento:</label>
+            <input type="text" id="nombreEvento" name="nombreEvento" placeholder="Escribe el nombre del evento" required>
+            <br>
+            <br>
+            <label for="fechaEvento">Fecha del evento:</label>
+            <br>
+            <input type="date" id="fechaEvento" name="fechaEvento" required>
+            <br>
+            <label for="descripcion">Descripcion:</label>
+            <input type="text" id="descripcion" name="descripcion" placeholder="Escribe la descripcion del evento" required>
+            <br>
+            <button type="submit" class="btnSubmit" >Guardar</button>
+            <button type="button" id="btnCancelarEvento" class="btnCancelarEvento">Cancelar</button>
+        </form>
+    </dialog>
+
+    <div id="app"></div>
+
+
+    <script type="module" src="/src/mainEventos.js"></script>
+  </body>
+</html>

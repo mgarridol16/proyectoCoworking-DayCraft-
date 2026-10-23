@@ -1,7 +1,6 @@
 import { Gasto } from "../models/Gasto.js";
 import { gastos } from "../data/gastos.js";
 
-
 export const esGastoValido = (dato) =>
   dato !== null &&
   typeof dato === "object" &&
@@ -12,14 +11,13 @@ export const esGastoValido = (dato) =>
   dato.nombre.trim() !== "" &&
   (dato.fechaGasto === null ||
     (typeof dato.fechaGasto === "string" &&
-      !Number.isNaN(new Date(dato.fechaGasto).getTime())) ||
-    dato.fechaGasto instanceof Date) &&
+      new Date(dato.fechaGasto).getTime() ===
+        new Date(dato.fechaGasto).getTime())) &&
   typeof dato.concepto === "string" &&
   dato.concepto.trim() !== "" &&
   typeof dato.cantidad === "number" &&
   Number.isFinite(dato.cantidad) &&
   dato.cantidad > 0;
-
 
 export const subirGastosLocalStorage = () => {
   try {
@@ -39,16 +37,9 @@ export const recuperarGastosDeStorage = () => {
       return [];
     }
 
-
-    return datos.map((g) =>
-        new Gasto(
-        g.id,
-        g.nombre,
-        g.fechaGasto,
-        g.concepto,
-        g.cantidad
-        ));
-
+    return datos.map(
+      (g) => new Gasto(g.id, g.nombre, g.fechaGasto, g.concepto, g.cantidad),
+    );
   } catch (error) {
     console.error("Error al recuperar los gastos:", error);
     return [];
@@ -60,17 +51,21 @@ export const cargarGastos = (nuevas) => {
 };
 
 export const addGastos = (nombre, fechaGasto, concepto, cantidad) => {
-    const nombreLimpio = nombre.trim();
+  const nombreLimpio = nombre.trim();
 
   if (nombreLimpio === "") {
     return false;
   }
 
-  if (gastos.some((g) => g.nombre.toLowerCase() === nombreLimpio.toLowerCase())) {
+  if (
+    gastos.some((g) => g.nombre.toLowerCase() === nombreLimpio.toLowerCase())
+  ) {
     return false;
   }
 
-  gastos.push(new Gasto(null, nombreLimpio, fechaGasto, concepto, Number(cantidad)));
+  gastos.push(
+    new Gasto(null, nombreLimpio, fechaGasto, concepto, Number(cantidad)),
+  );
 
   subirGastosLocalStorage();
 
@@ -104,16 +99,14 @@ export const borrarTodosGastos = () => {
 export const obtenerGastosEstaSemana = () => {
   const hoy = new Date();
   const hace7Dias = new Date();
-
   hace7Dias.setDate(hoy.getDate() - 7);
-
 
   const resultado = [];
 
   for (const g of gastos) {
     const fecha = new Date(g.fechaGasto);
 
-    if (fecha >= hace7Dias) {
+    if (fecha >= hace7Dias && fecha <= hoy) {
       resultado.push(g);
     }
   }
