@@ -1,6 +1,6 @@
 # DayCraft
 
-![Logo de DayCraft](./logo-daycraft.png)
+![Logo de DayCraft](./daycraft-app/src/img/logo-daycraft.png)
 
 **Miguel Garrido León**
 
@@ -30,18 +30,20 @@ Trabajo con Kanban (ver `docs/decision-metodologica.md`) y un tablero en GitHub 
 
 ### Ramas
 
-Una rama por historia de usuario, siguiendo siempre el mismo patrón:
+Una rama por cada epica , siguiendo siempre el mismo patrón:
 
 ```
-feature/US-01-crear-tarea
-feature/US-04-ver-tareas
+feature/Tarea
+feature/Gastos
+feature/Eventos
+feature/Resumen
 ```
 
 ### Ramas del proyecto
 
 - `main` — versión estable. Solo lo que funciona y está probado.
 - `develop` — donde va todo lo que estoy construyendo.
-- `feature/US-XX-...` — una rama por historia de usuario. Se crea desde develop y al terminar se fusiona de vuelta.
+- `feature/Tarea-...` — una rama por epica . Se crea desde develop y al terminar se fusiona de vuelta.
 
 ### Flujo para cada historia
 
@@ -49,20 +51,19 @@ feature/US-04-ver-tareas
 # 1. Actualizar develop y crear la rama de la historia
 git checkout develop
 git pull
-git checkout -b feature/US-01-crear-tarea
+git checkout -b feature/Tarea
 
 # 2. Programar, con commits pequeños y mensajes claros
 git add .
-git commit -m "HU-01: formulario de crear tarea"
-git commit -m "HU-01: validar datos del formulario"
-git commit -m "HU-01: mostrar tarea en el listado"
+git commit -m "Tareas terminadas"
+
 
 # 3. Subir la rama
-git push -u origin feature/US-01-crear-tarea
+git push -u origin feature/Tarea
 
 # 4. Fusionar en develop
 git checkout develop
-git merge feature/US-01-crear-tarea
+git merge feature/Tarea
 git push origin develop
 ```
 
@@ -70,7 +71,7 @@ Al final del sprint, si todas las historias están en Done y probadas, se fusion
 
 ### Convenciones
 
-- Los mensajes de commit empiezan por el identificador de la historia (`HU-01: ...`), así se vincula el trabajo con el tablero.
+- Los mensajes de commit empiezan por el identificador de la epica (`Tarea: ...`), así se vincula el trabajo con el tablero.
 - En los issues del proyecto puedo escribir `#1` para referirme a otro issue y GitHub crea el enlace solo.
 - Documentación del proyecto (README, docs): directamente en develop, sin rama de feature.
 - Código de una historia: siempre en su rama feature, nunca directamente en develop o main.
