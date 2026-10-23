@@ -1,7 +1,6 @@
 import * as gestorEventos from "./services/gestorEventos.js";
 import * as mostrarUI from "./ui/mostrarUI.js";
 
-
 const btnNuevoEvento = document.querySelector("#btnAddEvento");
 const modalEvento = document.querySelector("#modalEvento");
 const formEvento = document.querySelector("#formEvento");
@@ -9,46 +8,100 @@ const btnCancelarEvento = document.querySelector("#btnCancelarEvento");
 const contenedorEventos = document.querySelector("#contenedorEventos");
 const btnDelEventos = document.querySelector("#btnDelTodosEventos");
 
+let idEventoEditar = null;
 
 const pintarEventos = () => {
   mostrarUI.pintarEventos(gestorEventos.obtenerTodosEventos());
-}
+};
 
 gestorEventos.cargarEventos(gestorEventos.recuperarEventosDeStorage());
 pintarEventos();
 
-btnNuevoEvento.addEventListener("click", () => {
-  modalEvento.showModal();
-})
 
-btnCancelarEvento.addEventListener("click", () =>{
-modalEvento.close();
-})
+btnNuevoEvento.addEventListener("click", () => {
+  formEvento.reset();
+  idEventoEditar = null;
+  modalEvento.showModal();
+});
+
+
+btnCancelarEvento.addEventListener("click", () => {
+  formEvento.reset();
+  idEventoEditar = null;
+  modalEvento.close();
+});
+
 
 formEvento.addEventListener("submit", (event) => {
   event.preventDefault();
   const datos = new FormData(formEvento);
-  const creada = gestorEventos.addEventos(
-    datos.get("nombreEvento").trim(),
-    datos.get("fechaEvento"),
-    datos.get("descripcion")
-  );
-  if (creada) {
-    formEvento.reset();
-    modalEvento.close();
-    pintarEventos();
+
+  if (idEventoEditar !== null) {
+
+    const editado = gestorEventos.updateEvento(
+      idEventoEditar,
+      datos.get("nombreEvento").trim(),
+      datos.get("fechaEvento"),
+      datos.get("descripcion")
+    );
+
+    if (editado) {
+      formEvento.reset();
+      idEventoEditar = null;
+      modalEvento.close();
+      pintarEventos();
+    } else {
+      alert("Error al editar o ya existe un evento con ese nombre.");
+    }
   } else {
-    alert("Ya existe un evento con ese nombre.");
+
+    const creada = gestorEventos.addEventos(
+      datos.get("nombreEvento").trim(),
+      datos.get("fechaEvento"),
+      datos.get("descripcion")
+    );
+
+    if (creada) {
+      formEvento.reset();
+      modalEvento.close();
+      pintarEventos();
+    } else {
+      alert("Ya existe un evento con ese nombre.");
+    }
   }
 });
 
 
+contenedorEventos.addEventListener("click", (e) => {
+  const btnEliminar = e.target.closest(".btnDelEvento");
+  const btnEditar = e.target.closest(".btnEditEvento");
 
-contenedorEventos.addEventListener("click", (e) =>{
-  if(e.target.classList.contains("btnDelEvento")){
-    const idParaBorrar = Number(e.target.dataset.id);
+
+  if (btnEliminar) {
+    const idParaBorrar = Number(btnEliminar.dataset.id);
     gestorEventos.delEvento(idParaBorrar);
     pintarEventos();
+  }
+
+
+  if (btnEditar) {
+    const idParaEditar = Number(btnEditar.dataset.id);
+    const evento = gestorEventos.buscarEvento(idParaEditar);
+
+    if (evento) {
+      idEventoEditar = evento.id;
+
+
+      formEvento.nombreEvento.value = evento.nombre;
+
+      if (evento.fechaEvento) {
+        formEvento.fechaEvento.valueAsDate = new Date(evento.fechaEvento);
+      }
+
+      formEvento.descripcion.value = evento.descripcion;
+
+      modalEvento.showModal();
+    }
   }
 
   if (e.target.classList.contains("btn-filtro-semana")) {
@@ -66,12 +119,7 @@ contenedorEventos.addEventListener("click", (e) =>{
   }
 });
 
-
-
-
-btnDelEventos.addEventListener("click", () =>{
+btnDelEventos.addEventListener("click", () => {
   gestorEventos.borrarTodosEventos();
   pintarEventos();
 });
-
-

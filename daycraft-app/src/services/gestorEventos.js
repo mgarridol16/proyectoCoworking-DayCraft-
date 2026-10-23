@@ -65,7 +65,6 @@ export const addEventos = (nombre, fechaEvento, descripcion) => {
   );
 
   subirEventoLocalStorage();
-
   return true;
 };
 

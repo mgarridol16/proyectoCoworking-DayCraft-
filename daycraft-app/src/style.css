@@ -745,7 +745,6 @@ margin-top: 20px;
   border-radius: 10px;
 }
 
-/* Filas de eventos estilo ranura de inventario */
 .lista-eventos-resumen {
   display: flex;
   flex-direction: column;
@@ -768,4 +767,15 @@ margin-top: 20px;
   font-size: 14px;
   color: #fff;
   font-weight: bold;
+}
+
+.btnCancelarEvento{
+border-radius: 10px;
+margin-top: 20px;
+  width: 100px;
+  height: 30px;
+  color: white;
+  background-color: #991B1B;
+  box-sizing: border-box;
+  box-shadow: 5px 5px 15px rgb(6, 6, 6);
 }
