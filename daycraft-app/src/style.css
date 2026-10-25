@@ -779,3 +779,10 @@ margin-top: 20px;
   box-sizing: border-box;
   box-shadow: 5px 5px 15px rgb(6, 6, 6);
 }
+
+.totalGastosMostrados{
+  color: rgb(255, 255, 255);
+  margin-bottom: 10px;
+  font-family: "Black Ops One", system-ui;
+  text-shadow:black;
+}

@@ -119,6 +119,17 @@ export const actualizarPorcentaje = (tareas) => {
 const contenedorGastos = document.querySelector("#contenedorGastos");
 
 export const pintarGastos = (gastos) => {
+  let totalEuros = 0;
+  if (gastos && gastos.length > 0) {
+    for (const g of gastos) {
+      totalEuros += Number(g.cantidad);
+    }
+  }
+  
+  const elementoTotal = document.querySelector("#totalGastosMostrados");
+    elementoTotal.innerText = `Total mostrado: ${totalEuros} €`;
+
+
   if (!contenedorGastos) return;
   contenedorGastos.innerHTML = "";
 
