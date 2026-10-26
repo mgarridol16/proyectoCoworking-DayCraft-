@@ -698,13 +698,13 @@ margin-top: 20px;
 
 .card-resumen {
   text-align: center;
-  border: 3px solid #b38800;
+  border: 3px solid #fefefe;
   background-color: rgba(93, 89, 89, 0.75);
   box-shadow: 5px 5px 15px black;
 }
 
 .card-resumen h4 {
-  color: #E6AF00;
+  color: #f5f3f1;
   font-size: 20px;
 }
 
@@ -712,7 +712,7 @@ margin-top: 20px;
 .resumen-dato-principal {
   font-family: "Black Ops One", system-ui;
   font-size: 38px;
-  color: #b69304;
+  color: #fffffe;
   text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
   margin: 10px 0;
 }
@@ -741,7 +741,7 @@ margin-top: 20px;
 
 .mini-bar-fill {
   height: 100%;
-  background-color: #b69304;
+  background-color: #ffffff;
   border-radius: 10px;
 }
 
