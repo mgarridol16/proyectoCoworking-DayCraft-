@@ -125,7 +125,7 @@ export const pintarGastos = (gastos) => {
       totalEuros += Number(g.cantidad);
     }
   }
-  
+
   const elementoTotal = document.querySelector("#totalGastosMostrados");
     elementoTotal.innerText = `Total mostrado: ${totalEuros} €`;
 
@@ -133,9 +133,6 @@ export const pintarGastos = (gastos) => {
   if (!contenedorGastos) return;
   contenedorGastos.innerHTML = "";
 
-  if (!gastos || gastos.length === 0) {
-    return;
-  }
 
   const contenedorBtnsMostrar = document.createElement("div");
   contenedorBtnsMostrar.classList.add("contenedorBtnsMostrar");
@@ -213,9 +210,6 @@ export const pintarEventos = (eventos) => {
   if (!contenedorEventos) return;
   contenedorEventos.innerHTML = "";
 
-  if (!eventos || eventos.length === 0) {
-    return;
-  }
 
   const contenedorBtnsMostrar = document.createElement("div");
   contenedorBtnsMostrar.classList.add("contenedorBtnsMostrar");
