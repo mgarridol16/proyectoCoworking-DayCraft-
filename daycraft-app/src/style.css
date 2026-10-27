@@ -444,10 +444,10 @@ border-radius: 10px;
   background-color: #991B1B;
 }
 .btn-editar{
-    background-color: #1E40AF;
+    background-color: #633203;
 }
 .btn-completar{
-    background-color: #1E40AF;
+    background-color: #087720ae;
 }
 
 .btnEliminarTodosGastos{
@@ -531,9 +531,9 @@ border-radius: 10px;
 
 
 .btnEditGasto {
-  background-color: #1e40af;
+  background-color: #633203;
   color: #ffffff;
-  border: 2px solid #1e3a8a;
+  border: 1px solid #040405;
   border-radius: 6px;
   padding: 6px 12px;
   font-weight: bold;
@@ -541,7 +541,7 @@ border-radius: 10px;
 }
 
 .btnEditGasto:hover {
-  background-color: #1d4ed8;
+  background-color: #000000;
 }
 
 .btnDelGasto {
@@ -657,9 +657,9 @@ margin-top: 20px;
 }
 
 .btnEditEvento {
-  background-color: #1e40af;
+  background-color: #633203;
   color: #ffffff;
-  border: 2px solid #1e3a8a;
+  border: 1px solid #030303;
   border-radius: 6px;
   padding: 6px 12px;
   font-weight: bold;
@@ -667,7 +667,7 @@ margin-top: 20px;
 }
 
 .btnEditEvento:hover {
-  background-color: #1d4ed8;
+  background-color: #fdfdfd;
 }
 
 .btnsTarjetasEventos{
