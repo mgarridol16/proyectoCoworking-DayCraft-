@@ -100,9 +100,7 @@ export const updateTarea = (idTarea, nombreTarea, fechaVencimiento, prioridad) =
   }
 
   tarea.nombre = nombre;
-  tarea.prioridad = ["baja", "media", "alta"].includes(String(prioridad).toLowerCase())
-    ? String(prioridad).toLowerCase()
-    : "baja";
+  tarea.prioridad = ["baja", "media", "alta"].includes(String(prioridad).toLowerCase()) ? String(prioridad).toLowerCase() : "baja";
   tarea.fechaVencimiento = fechaVencimiento ? new Date(fechaVencimiento) : null;
   tarea.diasRestantes = tarea.calcularDiasRestantes();
   subirTareasLocalStorage();
