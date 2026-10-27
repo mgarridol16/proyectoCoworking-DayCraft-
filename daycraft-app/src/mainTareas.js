@@ -70,28 +70,27 @@ form.addEventListener("submit", (event) => {
   }
 });
 
-
 const contenedorTareas = document.querySelector("#contenedorTareas");
+
 contenedorTareas.addEventListener("click", (e) => {
-  const btnEditar = e.target.closest(".btn-editar");
-  const btnEliminar = e.target.closest(".btn-eliminar");
-  const btnCompletar = e.target.closest(".btn-completar");
+  const elemento = e.target;
 
+  const esEditar = elemento.classList.contains("btn-editar");
+  const esEliminar = elemento.classList.contains("btn-eliminar");
+  const esCompletar = elemento.classList.contains("btn-completar");
 
-  if (btnEditar) {
-    const id = Number(btnEditar.name);
+  if (esEditar) {
+    const id = Number(elemento.name);
     const tarea = gestorTareas.buscarTarea(id);
 
     if (tarea) {
       idTareaEditar = tarea.idTarea;
 
-
       form.querySelector("#nombreTarea").value = tarea.nombre;
 
-
-     if (tarea.fechaVencimiento) {
+      if (tarea.fechaVencimiento) {
         form.fechaVencimiento.valueAsDate = new Date(tarea.fechaVencimiento);
-    }
+      }
 
       for (const radio of form.prioridad) {
         if (radio.value.toLowerCase() === tarea.prioridad.toLowerCase()) {
@@ -103,14 +102,14 @@ contenedorTareas.addEventListener("click", (e) => {
     }
   }
 
-  if (btnEliminar) {
-    let id = btnEliminar.name;
+  if (esEliminar) {
+    const id = elemento.name;
     gestorTareas.delTarea(id);
     pintarTareas();
   }
 
-  if (btnCompletar) {
-    let id = btnCompletar.name;
+  if (esCompletar) {
+    const id = elemento.name;
     gestorTareas.completarTarea(id);
     pintarTareas();
   }
@@ -121,3 +120,5 @@ btnDelTareas.addEventListener("click", () => {
   gestorTareas.borrarTodasTareas();
   pintarTareas();
 });
+
+

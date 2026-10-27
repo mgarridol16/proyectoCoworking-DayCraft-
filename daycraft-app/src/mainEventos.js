@@ -72,25 +72,25 @@ formEvento.addEventListener("submit", (event) => {
 });
 
 
+
 contenedorEventos.addEventListener("click", (e) => {
-  const btnEliminar = e.target.closest(".btnDelEvento");
-  const btnEditar = e.target.closest(".btnEditEvento");
+  const elemento = e.target;
 
+  const esEliminar = elemento.classList.contains("btnDelEvento");
+  const esEditar = elemento.classList.contains("btnEditEvento");
 
-  if (btnEliminar) {
-    const idParaBorrar = Number(btnEliminar.dataset.id);
+  if (esEliminar) {
+    const idParaBorrar = Number(elemento.dataset.id);
     gestorEventos.delEvento(idParaBorrar);
     pintarEventos();
   }
 
-
-  if (btnEditar) {
-    const idParaEditar = Number(btnEditar.dataset.id);
+  if (esEditar) {
+    const idParaEditar = Number(elemento.dataset.id);
     const evento = gestorEventos.buscarEvento(idParaEditar);
 
     if (evento) {
       idEventoEditar = evento.id;
-
 
       formEvento.nombreEvento.value = evento.nombre;
 
@@ -104,17 +104,17 @@ contenedorEventos.addEventListener("click", (e) => {
     }
   }
 
-  if (e.target.classList.contains("btn-filtro-semana")) {
+  if (elemento.classList.contains("btn-filtro-semana")) {
     const eventosSemana = gestorEventos.obtenerEventosEstaSemana();
     mostrarUI.pintarEventos(eventosSemana);
   }
 
-  if (e.target.classList.contains("btn-filtro-mes")) {
+  if (elemento.classList.contains("btn-filtro-mes")) {
     const eventosMes = gestorEventos.obtenerEventosEsteMes();
     mostrarUI.pintarEventos(eventosMes);
   }
 
-  if (e.target.classList.contains("btn-filtro-todos")) {
+  if (elemento.classList.contains("btn-filtro-todos")) {
     mostrarUI.pintarEventos(gestorEventos.obtenerTodosEventos());
   }
 });
